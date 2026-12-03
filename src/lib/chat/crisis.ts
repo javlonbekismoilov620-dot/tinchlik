@@ -12,13 +12,16 @@
 const PATTERNS: RegExp[] = [
   // Uzbek Latin
   /o'zimni\s+o'ldir/,
+  // the same phrase typed without apostrophes, as is common on phones
+  /ozimni\s+oldir(may|mo|ib|ish|aman|gim)/,
   /o'lgim\s+kel/,
   /o'lmoqchi/,
   /o'lishni\s+(xohla|istay|o'yla)/,
   /yashagim\s+kelma/,
   /yashashni\s+(xohlama|istama)/,
   /yashashdan\s+(ma'no|maqsad|foyda)\s+(yo'q|qolmadi)/,
-  /hayotdan\s+to'yd/,
+  /hayotdan\s+(to'yd|toyd|charchad|bezd)/,
+  /jonimdan\s+(to'yd|toyd)/,
   /(jonimga|joniga|o'z\s+joniga)\s+qasd/,
   /suits?id|suicid/,
   /o'zimga\s+(zarar|ziyon|shikast|jarohat)/,

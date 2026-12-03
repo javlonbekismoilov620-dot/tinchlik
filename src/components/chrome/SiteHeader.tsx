@@ -48,9 +48,15 @@ export function SiteHeader() {
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    // everything behind the menu is out of reach while it is open (the header stays usable)
+    const behind = Array.from(document.querySelectorAll<HTMLElement>("#asosiy, body footer, [data-mini-player]"));
+    behind.forEach((el) => el.setAttribute("inert", ""));
+    const frame = requestAnimationFrame(() => document.querySelector<HTMLElement>("#site-menu a")?.focus());
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      behind.forEach((el) => el.removeAttribute("inert"));
+      cancelAnimationFrame(frame);
     };
   }, [open]);
 
@@ -135,7 +141,6 @@ export function SiteHeader() {
           <motion.div
             id="site-menu"
             role="dialog"
-            aria-modal="true"
             aria-label="Menyu"
             className="fixed inset-0 z-40 overflow-y-auto bg-bg lg:hidden"
             initial={{ opacity: 0 }}

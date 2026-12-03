@@ -334,8 +334,10 @@ export function Companion() {
             </motion.div>
           ))}
         </AnimatePresence>
+        <div ref={endRef} />
+      </div>
         {messages.length === 0 && status === "ready" && (
-          <div className="flex flex-wrap gap-2" aria-label="Boshlash uchun">
+          <div className="-mt-4 flex flex-wrap gap-2 pb-10" role="group" aria-label="Boshlash uchun">
             {STARTERS.map((s) => (
               <button
                 key={s}
@@ -351,8 +353,6 @@ export function Companion() {
             ))}
           </div>
         )}
-        <div ref={endRef} />
-      </div>
 
       <p className="sr-only" aria-live="polite">
         {streaming ? "Ko‘ngildosh yozmoqda…" : announce}

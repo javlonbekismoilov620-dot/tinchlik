@@ -20,6 +20,7 @@ export function MiniPlayer() {
         <motion.div
           role="region"
           aria-label="Ijro etilayotgan tovushlar"
+          data-mini-player
           className="site-chrome fixed bottom-5 left-1/2 z-40 w-[min(92vw,26rem)] -translate-x-1/2"
           initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
