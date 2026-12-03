@@ -163,6 +163,11 @@ On a machine without Playwright browsers, run `npx playwright install chromium` 
 
 `test:live` leaves out Ko‘ngildosh and the cloud backup, which the local suite covers with its stand-ins.
 
+If Ko‘ngildosh says its settings have a problem, open the deployment’s logs in Vercel and look for
+`[kongildosh] upstream error`. The line gives Anthropic’s reason (never the conversation): `authentication_error` means
+the key is wrong or revoked; “credit balance is too low” means the Anthropic account needs credits under **Plans &
+Billing** in the Claude Console. Neither needs a redeploy once fixed, unless the key itself changed.
+
 The site has no database requirement and every page except `/api/chat` is prerendered.
 
 ## Project structure
