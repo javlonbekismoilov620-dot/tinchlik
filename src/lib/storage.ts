@@ -11,6 +11,7 @@ export const KEYS = {
   saved: "sukun:saved:v1",
   journal: "sukun:journal:v1",
   journalVault: "sukun:journal-vault:v1",
+  journalBackupAuto: "sukun:journal-backup-auto",
   chat: "sukun:chat:v1",
   chatPersist: "sukun:chat-persist",
   breathing: "sukun:breathing",

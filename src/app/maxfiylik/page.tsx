@@ -89,9 +89,10 @@ export default function PrivacyPage() {
             <strong className="text-ink">Muhim:</strong> parolni unutsang, yozuvlarni tiklab bo‘lmaydi — hatto biz ham tiklay olmaymiz.
           </p>
           <p>
-            Agar sayt egasi hisob tizimini yoqqan bo‘lsa, elektron pochta orqali kirib, kundalikni hisobingda saqlashing ham mumkin. Bu
-            ixtiyoriy. Unda yozuvlar ma’lumotlar bazasida faqat senga ochiq bo‘lgan holda saqlanadi va ularni istalgan payt o‘chirishing
-            mumkin.
+            Agar sayt egasi hisob tizimini yoqqan bo‘lsa, elektron pochta orqali kirib, parol bilan qulflangan kundalikning zaxira
+            nusxasini hisobingda saqlashing mumkin. Bu ixtiyoriy. Serverga faqat shifrlangan matn boradi: parolingsiz uni na biz, na
+            boshqa birov o‘qiy oladi. Bu uchun elektron pochta manziling hisob tizimida saqlanadi. Zaxirani «Kundalik» sahifasidagi
+            «Himoya» bo‘limidan istalgan payt o‘chirishing mumkin.
           </p>
         </EditorialSection>
 
@@ -117,7 +118,7 @@ export default function PrivacyPage() {
 
         <EditorialSection title="O‘chirish">
           <ul className="list-disc space-y-2 pl-5">
-            <li>Kundalik: «Kundalik» sahifasidagi «Hammasini o‘chirish» tugmasi.</li>
+            <li>Kundalik: «Kundalik» sahifasining «Himoya» bo‘limidagi «Hammasini o‘chirish» tugmasi.</li>
             <li>Suhbat: «Ko‘ngildosh» sahifasidagi «Suhbatni o‘chirish» tugmasi.</li>
             <li>Saqlanganlar: har bir fikr yonidagi belgi orqali.</li>
             <li>Hammasi birdan: brauzer sozlamalarida shu sayt ma’lumotlarini tozalash.</li>

@@ -51,6 +51,14 @@
   --orb-edge: rgb(203 217 205 / 0.45);
   --orb-halo: rgb(255 236 204 / 0.7);
 
+  /* journal moods — equal weight, no "good" or "bad" colour */
+  --mood-xotirjam: #7f9b84;
+  --mood-quvonchli: #c7a15f;
+  --mood-charchagan: #9a9087;
+  --mood-bezovta: #b9876d;
+  --mood-gamgin: #7590aa;
+  --mood-umidvor: #a3ad6f;
+
   color-scheme: light;
 }
 
@@ -94,6 +102,13 @@
   --orb-mid: rgb(206 222 218 / 0.8);
   --orb-edge: rgb(140 168 178 / 0.32);
   --orb-halo: rgb(170 196 214 / 0.3);
+
+  --mood-xotirjam: #9fb89f;
+  --mood-quvonchli: #d9bd86;
+  --mood-charchagan: #aaa197;
+  --mood-bezovta: #cf9f86;
+  --mood-gamgin: #92abc6;
+  --mood-umidvor: #bec68e;
 
   color-scheme: dark;
 }

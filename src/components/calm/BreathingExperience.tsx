@@ -277,7 +277,7 @@ export function BreathingExperience() {
                   <button type="button" className="btn btn-primary" onClick={start}>
                     Yana bir bor
                   </button>
-                  <Link href="/kundalik" className="btn btn-ghost">
+                  <Link href="/kundalik?yoz=lahza" className="btn btn-ghost">
                     Kundalikka yozish
                   </Link>
                   <button type="button" className="btn btn-quiet" onClick={() => setStatus("idle")}>
