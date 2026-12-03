@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialSection } from "@/components/ui/EditorialSection";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Maxfiylik siyosati",
-  description: "SUKUN qanday ma’lumotlarni, qayerda va qancha muddat saqlaydi — oddiy tilda. Reklama yo‘q, kuzatuv yo‘q.",
-  alternates: { canonical: "/maxfiylik" },
-};
+  description:
+    "SUKUN qanday ma’lumotlarni, qayerda va qancha muddat saqlaydi — oddiy tilda. Reklama yo‘q, kuzatuv yo‘q.",
+  path: "/maxfiylik",
+});
 
 const ROWS = [
   ["Mavzu, harakat va ovoz sozlamalari", "Shu qurilmada (brauzer xotirasi)", "O‘zing o‘chirguningcha"],

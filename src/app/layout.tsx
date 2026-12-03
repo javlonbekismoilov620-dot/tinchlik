@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { SiteHeader } from "@/components/chrome/SiteHeader";
 import { MiniPlayer } from "@/components/sound/MiniPlayer";
 import { SITE } from "@/content/nav";
+import { SHARED_OPEN_GRAPH } from "@/lib/metadata";
 import { PreferencesProvider, themeBootScript } from "@/lib/preferences";
 import { SoundProvider } from "@/lib/sound/SoundProvider";
 import "./globals.css";
@@ -33,9 +34,7 @@ export const metadata: Metadata = {
   keywords: ["sukun", "tinchlik", "osoyishtalik", "nafas mashqi", "tabiat tovushlari", "ko‘ngilga taskin", "o‘zbek tilida"],
   alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
-    locale: "uz_UZ",
-    siteName: "SUKUN",
+    ...SHARED_OPEN_GRAPH,
     title: SITE.title,
     description: SITE.description,
     url: "/",

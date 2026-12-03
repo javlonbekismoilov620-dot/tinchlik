@@ -7,6 +7,7 @@
 // Behaviour depends on the last user message:
 //   contains "RAD ET"  → the reply ends with stop_reason "refusal"
 //   contains "XATO"    → the API answers 500
+//   contains "KREDIT"  → the API answers 400 "credit balance is too low", as it does for an account without credits
 //   otherwise          → a short reply streamed in small pieces
 // The most recent request (headers + body) is served at GET /__last for assertions.
 
@@ -38,6 +39,12 @@ const server = http.createServer((req, res) => {
     last = { url: req.url, headers: req.headers, body };
     const lastUser = [...(body.messages || [])].reverse().find((m) => m.role === "user");
     const text = typeof lastUser?.content === "string" ? lastUser.content : "";
+
+    if (text.includes("KREDIT")) {
+      res.writeHead(400, { "content-type": "application/json", "request-id": "req_mock_credit" });
+      res.end(JSON.stringify({ type: "error", error: { type: "invalid_request_error", message: "Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits." } }));
+      return;
+    }
 
     if (text.includes("XATO")) {
       res.writeHead(500, { "content-type": "application/json" });

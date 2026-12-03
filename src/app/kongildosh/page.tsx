@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { Companion } from "@/components/companion/Companion";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Ko‘ngildosh",
-  description: "Seni shoshilmasdan tinglaydigan sokin suhbatdosh. Sun’iy intellekt — shifokor yoki psixolog o‘rnini bosmaydi.",
-  alternates: { canonical: "/kongildosh" },
-};
+  description:
+    "Seni shoshilmasdan tinglaydigan sokin suhbatdosh. Sun’iy intellekt — shifokor yoki psixolog o‘rnini bosmaydi.",
+  path: "/kongildosh",
+});
 
 export default function KongildoshPage() {
   return (

@@ -34,6 +34,6 @@ test("volume is remembered", async ({ page }) => {
   const after = Number(await master.inputValue());
   expect(after).toBeLessThan(before);
   await page.reload();
-  const restored = Number(await master.inputValue());
-  expect(restored).toBe(after);
+  // the page is prerendered with the default volume; the remembered one is applied after hydration
+  await expect(master).toHaveValue(String(after));
 });

@@ -97,8 +97,18 @@ export async function POST(req: Request) {
       } catch (err) {
         if (abort.signal.aborted) return;
         if (err instanceof Anthropic.APIError) {
-          console.error(`[kongildosh] upstream error ${err.status ?? "?"} ${err.name}`);
-          const code = err.status === 429 || err.status === 529 || err.status === 503 ? "busy" : err.status === 401 || err.status === 403 ? "auth" : "upstream";
+          // Anthropic's error type and message describe the request or the account, never the conversation
+          const detail = (err.error as { error?: { type?: string; message?: string } } | undefined)?.error;
+          const reason = `${detail?.type ?? err.name}: ${detail?.message ?? ""}`.slice(0, 300);
+          console.error(`[kongildosh] upstream error ${err.status ?? "?"} ${reason} (request ${err.requestID ?? "?"})`);
+          // an empty credit balance comes back as a 400; like a bad key, only the site owner can fix it
+          const billing = err.status === 400 && /credit balance/i.test(detail?.message ?? "");
+          const code =
+            err.status === 429 || err.status === 529 || err.status === 503
+              ? "busy"
+              : err.status === 401 || err.status === 403 || billing
+                ? "auth"
+                : "upstream";
           send({ type: "error", code });
         } else {
           console.error("[kongildosh] stream failed", err instanceof Error ? err.name : "unknown");

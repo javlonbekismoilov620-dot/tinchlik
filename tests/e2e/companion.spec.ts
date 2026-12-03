@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-// The mock API answers every message; "RAD ET" ends in a refusal and "XATO" fails upstream.
+// The mock API answers every message; "RAD ET" ends in a refusal, "XATO" fails upstream and "KREDIT" is an empty balance.
 // Few messages are sent in total, so the per-minute limit (8) is never reached.
 
 test("Ko‘ngildosh streams a reply, offers help in a crisis, handles refusals and errors", async ({ page, errors }) => {
@@ -29,6 +29,11 @@ test("Ko‘ngildosh streams a reply, offers help in a crisis, handles refusals a
   await input.press("Enter");
   await expect(log.getByText("Nimadir noto‘g‘ri ketdi. Yana bir bor urinib ko‘r.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Qayta yuborish" })).toBeVisible();
+
+  // an account without credits is the site owner's problem, not something the visitor can retry away
+  await input.fill("KREDIT");
+  await input.press("Enter");
+  await expect(log.getByText("Ko‘ngildosh hozir ishlamayapti — sozlamalarida muammo bor. Sayt egasi buni tekshirishi kerak.")).toBeVisible();
 
   // history lives in this tab only unless the visitor chooses otherwise
   expect(await page.evaluate(() => localStorage.getItem("sukun:chat:v1"))).toBeNull();

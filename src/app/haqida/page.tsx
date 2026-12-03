@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialSection } from "@/components/ui/EditorialSection";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "SUKUN haqida",
-  description: "SUKUN nima, nima uchun yaratilgan va nima emas. Tamoyillarimiz, chegaralarimiz va qiyin paytda kimga murojaat qilish mumkinligi.",
-  alternates: { canonical: "/haqida" },
-};
+  description:
+    "SUKUN nima, nima uchun yaratilgan va nima emas. Tamoyillarimiz, chegaralarimiz va qiyin paytda kimga murojaat qilish mumkinligi.",
+  path: "/haqida",
+});
 
 const PRINCIPLES = [
   ["Shoshiltirmaslik", "Hech qanday hisoblagich, ketma-ket kunlar yoki “yana kirish” eslatmalari yo‘q. Xohlaganingda kelasan, xohlaganingda ketasan."],

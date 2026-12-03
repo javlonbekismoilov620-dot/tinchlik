@@ -5,6 +5,8 @@ read a kind sentence and write privately. It is not a medical service and does n
 
 > *Ba’zan shunchaki tinchlik kerak.* — Sometimes you just need a little peace.
 
+**Live:** [tinchlik.vercel.app](https://tinchlik.vercel.app)
+
 | Page | Path | What it does |
 | --- | --- | --- |
 | Bosh sahifa | `/` | Living mountain-lake scene, “Bir oz tinchlanish” and a distraction-free “Shunchaki qolish” mode |
@@ -139,6 +141,7 @@ npm run lint        # ESLint
 npm run typecheck   # TypeScript
 npm test            # Vitest: encryption, journal model, chat validation, crisis detection, rate limit, content checks
 npm run test:e2e    # Playwright: builds the site and tests it on desktop and a 390 px phone viewport
+npm run test:live   # Playwright: the same browser checks against the deployed site (LIVE_URL, default tinchlik.vercel.app)
 ```
 
 The end-to-end suite needs no keys or accounts. It starts two local stand-ins:
@@ -153,8 +156,17 @@ On a machine without Playwright browsers, run `npx playwright install chromium` 
 
 1. Import the repository in Vercel (framework: Next.js; the default build command works).
 2. Add the environment variables above for Production (and Preview if you want Ko‘ngildosh there).
-3. Deploy, then check `/`, `/kongildosh` (it should not show the setup screen) and `/sitemap.xml`.
+3. Deploy, then run `LIVE_URL=https://YOUR-DOMAIN npm run test:live` and check `/kongildosh` (it should not show the setup
+   screen once `ANTHROPIC_API_KEY` is set) and `/sitemap.xml`. `GET /api/chat` answers `{"configured":true}` when the key is
+   in place.
 4. If you use Supabase, add the production `/kundalik` URL to its redirect URLs.
+
+`test:live` leaves out Ko‘ngildosh and the cloud backup, which the local suite covers with its stand-ins.
+
+If Ko‘ngildosh says its settings have a problem, open the deployment’s logs in Vercel and look for
+`[kongildosh] upstream error`. The line gives Anthropic’s reason (never the conversation): `authentication_error` means
+the key is wrong or revoked; “credit balance is too low” means the Anthropic account needs credits under **Plans &
+Billing** in the Claude Console. Neither needs a redeploy once fixed, unless the key itself changed.
 
 The site has no database requirement and every page except `/api/chat` is prerendered.
 

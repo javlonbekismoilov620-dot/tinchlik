@@ -35,7 +35,7 @@ const ERRORS: Record<string, string> = {
   busy: "Hozir juda ko‘p odam yozyapti. Bir ozdan keyin yana urinib ko‘r.",
   network: "Aloqa uzilib qoldi. Internetni tekshirib, yana urinib ko‘r.",
   upstream: "Nimadir noto‘g‘ri ketdi. Yana bir bor urinib ko‘r.",
-  auth: "Ko‘ngildosh sozlamalarida muammo bor. Sayt egasi kalitni tekshirishi kerak.",
+  auth: "Ko‘ngildosh hozir ishlamayapti — sozlamalarida muammo bor. Sayt egasi buni tekshirishi kerak.",
   too_long: "Xabar juda uzun. Uni biroz qisqartirib yubor.",
   invalid: "Xabarni yuborib bo‘lmadi. Yana bir bor urinib ko‘r.",
   empty: "Xabarni yuborib bo‘lmadi. Yana bir bor urinib ko‘r.",
