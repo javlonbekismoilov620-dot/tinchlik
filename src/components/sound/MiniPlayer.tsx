@@ -11,7 +11,7 @@ import { useSound } from "@/lib/sound/SoundProvider";
 export function MiniPlayer() {
   const { active, paused, pause, resume, stopAll } = useSound();
   const pathname = usePathname();
-  const show = active.length > 0 && pathname !== "/tovushlar" && pathname !== "/tinchlanish";
+  const show = active.length > 0 && !["/tovushlar", "/tinchlanish", "/kongildosh"].includes(pathname);
   const label = active.map((id) => SOUND_BY_ID[id].name).join(", ");
 
   return (
