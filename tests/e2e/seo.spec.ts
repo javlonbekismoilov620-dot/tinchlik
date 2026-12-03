@@ -27,6 +27,25 @@ test("share image and icons", async ({ page, request }) => {
   for (const icon of ["/icon.svg", "/apple-icon", "/favicon.ico"]) expect((await request.get(icon)).status()).toBe(200);
 });
 
+test("every page shares its own address, title and the share image", async ({ page }) => {
+  for (const [path, title] of [
+    ["/taskin", "Ko‘ngilga taskin · SUKUN"],
+    ["/kundalik", "Ichki kundaligim · SUKUN"],
+    ["/qalbga-yaqin", "Qalbga yaqin · SUKUN"],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://sukun.example${path}`);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", `https://sukun.example${path}`);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", title);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "SUKUN");
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", title);
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description ?? "");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/sukun\.example\/opengraph-image/);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", /^https:\/\/sukun\.example\/opengraph-image/);
+  }
+});
+
 test("the chat endpoint is never cached and rejects bad input", async ({ request }) => {
   const status = await request.get("/api/chat");
   expect(status.headers()["cache-control"]).toContain("no-store");

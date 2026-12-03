@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { SoundLibrary } from "@/components/sound/SoundLibrary";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Tabiat tovushlari",
-  description: "Yomg‘ir, o‘rmon, dengiz to‘lqinlari, qushlar, shamol, daryo va tungi tabiat. Tovushlarni aralashtiring, uyqu taymerini qo‘ying.",
-  alternates: { canonical: "/tovushlar" },
-};
+  description:
+    "Yomg‘ir, o‘rmon, dengiz to‘lqinlari, qushlar, shamol, daryo va tungi tabiat. Tovushlarni aralashtiring, uyqu taymerini qo‘ying.",
+  path: "/tovushlar",
+});
 
 export default function SoundsPage() {
   return (

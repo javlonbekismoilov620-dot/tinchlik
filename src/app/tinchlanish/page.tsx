@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BreathingExperience } from "@/components/calm/BreathingExperience";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Bir lahza o‘zing uchun",
-  description: "Sekin nafas mashqi (4·2·6) va beshta sokin manzara: tog‘lar, o‘rmon, dengiz, yomg‘irli deraza va yulduzli tun.",
-  alternates: { canonical: "/tinchlanish" },
-};
+  description:
+    "Sekin nafas mashqi (4·2·6) va beshta sokin manzara: tog‘lar, o‘rmon, dengiz, yomg‘irli deraza va yulduzli tun.",
+  path: "/tinchlanish",
+});
 
 export default function CalmPage() {
   return (

@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { Amiri_Quran } from "next/font/google";
 import { SpiritualLibrary } from "@/components/spiritual/SpiritualLibrary";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMetadata } from "@/lib/metadata";
 
 const amiri = Amiri_Quran({
   weight: "400",
@@ -11,12 +11,12 @@ const amiri = Amiri_Quran({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Qalbga yaqin",
   description:
     "Qur’oni karimdan oyatlar va sahih duolar — arabcha matni, o‘qilishi, o‘zbekcha ma’no tarjimasi va aniq manbasi bilan.",
-  alternates: { canonical: "/qalbga-yaqin" },
-};
+  path: "/qalbga-yaqin",
+});
 
 export default function QalbgaYaqinPage() {
   return (

@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { JournalApp } from "@/components/journal/JournalApp";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Ichki kundaligim",
   description:
     "Kayfiyating, kun haqidagi fikrlaring va sokin lahzalar uchun shaxsiy kundalik. Yozuvlar faqat sening qurilmangda saqlanadi, xohlasang parol bilan shifrlanadi.",
-  alternates: { canonical: "/kundalik" },
-};
+  path: "/kundalik",
+});
 
 export default function KundalikPage() {
   return (

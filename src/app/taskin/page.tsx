@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { ReflectionReader } from "@/components/reflections/ReflectionReader";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Ko‘ngilga taskin",
   description:
     "Umid, sabr, shukr, o‘zini anglash, yolg‘izlik va yangi boshlanish haqida sokin fikrlar. Shoshilmasdan o‘qing va ko‘ngilga yaqinini saqlab qo‘ying.",
-  alternates: { canonical: "/taskin" },
-};
+  path: "/taskin",
+});
 
 export default function TaskinPage() {
   return (
