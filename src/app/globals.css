@@ -199,7 +199,7 @@ body::after {
 }
 
 .arabic {
-  font-family: var(--font-arabic);
+  font-family: var(--font-amiri-quran), "Amiri Quran", "Amiri", "Scheherazade New", serif;
   direction: rtl;
   line-height: 2.15;
   font-feature-settings: normal;
